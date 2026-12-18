@@ -93,13 +93,12 @@
 			hostname = "user.agatha-budget.fr";
 			http-port = 38080;
 			proxy-headers = "xforwarded";
-			proxy = "passthrough";
 			http-enabled = true;
 		};
 		initialAdminPassword = "adminin";  # change on first login
 		database = {
 			type = "postgresql";
-      username = "uwd7bu3vfitvsszzqr3g";
+                        username = "uwd7bu3vfitvsszzqr3g";
 			passwordFile = "/home/erica/config/secret/keycloak-db-password";
 
       # external DB
@@ -109,7 +108,7 @@
 			useSSL = false;
 
       # local DB
-      #	createLocally = true;
+      			createLocally = false;
 		};
 	};
 
@@ -154,14 +153,15 @@
 	};
 
   ###########
-  ## NGINX ##
+  ## NGINX #
   ###########
 
-  security.acme.acceptTerms = true;
-	security.acme.defaults.email = "erica@agatha-budget.fr";
-	users.users.nginx.extraGroups = [ "acme" ];
-	systemd.services.nginx.serviceConfig.ProtectHome = false;
-	services.nginx = {
+
+ security.acme.acceptTerms = true;
+ security.acme.defaults.email = "erica@agatha-budget.fr";
+ users.users.nginx.extraGroups = [ "acme" ];
+ systemd.services.nginx.serviceConfig.ProtectHome = false;
+ services.nginx = {
 		enable = true;
 		recommendedProxySettings = true;
 		recommendedTlsSettings = true;
@@ -215,15 +215,15 @@
 				forceSSL = true;
 				enableACME = true;
 				locations."/" = {
-						proxyPass = "http://127.0.0.1:${toString config.services.keycloak.settings.http-port}";
+				  proxyPass = "http://127.0.0.1:${toString config.services.keycloak.settings.http-port}";
             # https://www.getpagespeed.com/server-setup/nginx/tuning-proxy_buffer_size-in-nginx
-						extraConfig = ''
-              proxy_buffer_size 410k;
-							proxy_busy_buffers_size 410k;
-							proxy_buffers 110 4k;
-						'';
+				  extraConfig = ''
+              				proxy_buffer_size 410k;
+					proxy_busy_buffers_size 410k;
+					proxy_buffers 110 4k;
+				 '';
 				};
 			};
-		};
-	};
+		}; # close virtual host
+	}; # close nginx
 }
