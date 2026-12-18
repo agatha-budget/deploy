@@ -1,6 +1,6 @@
 enum Properties {
     server = 'https://alphapi.agatha-budget.fr',
-    commitHash = '12ff49bad501e8de67818c5705e09561dcf763da'
+    commitHash = 'd905fb77dfc6c3ca9da90bd482170cb352d3fac4'
 }
 
 export default Properties
