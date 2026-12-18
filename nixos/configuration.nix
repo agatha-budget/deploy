@@ -124,7 +124,7 @@
 			User = "erica";
 			WorkingDirectory = "/home/erica/deploy/release_back/default";
 			ExecStartPre = "${pkgs.flyway}/bin/flyway -configFiles=flyway.conf migrate";
-			ExecStart = "${pkgs.temurin-bin}/bin/java -jar -Dlogback.configurationFile=logback.xml tresorier-backend-uber.jar";
+			ExecStart = "${pkgs.temurin-bin}/bin/java -jar -Dlogback.configurationFile=logback.xml agatha-backend-uber.jar";
 		};
 	};
 
@@ -136,7 +136,7 @@
 			User = "erica";
 			WorkingDirectory = "/home/erica/deploy/release_back/beta";
 			ExecStartPre = "${pkgs.flyway}/bin/flyway -configFiles=flyway.conf migrate";
-			ExecStart = "${pkgs.temurin-bin}/bin/java -jar -Dlogback.configurationFile=logback.xml tresorier-backend-uber.jar";
+			ExecStart = "${pkgs.temurin-bin}/bin/java -jar -Dlogback.configurationFile=logback.xml agatha-backend-uber.jar";
 		};
 	};
 
