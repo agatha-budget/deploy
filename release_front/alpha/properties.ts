@@ -1,5 +1,5 @@
 enum Properties {
-    server = 'https://betapi.agatha-budget.fr',
+    server = 'https://alphapi.agatha-budget.fr',
     commitHash = '1013822f8ac26b731552bc057a5e1253c4666e43'
 }
 
